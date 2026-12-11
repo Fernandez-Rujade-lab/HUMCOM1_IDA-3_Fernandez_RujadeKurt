@@ -6,11 +6,6 @@
 
 - **Name:** Fernandez, Rujade Kurt W.
 - **Course & Section:** BSIT – IDA-3
-- **Root Folder Name:** [Activity Number], Fernandez - Folder
-- **Date of Week 1 Check:** [Month Day, Year]
-- **No-Switch Policy:** [ ] I understand that my theme is LOCKED after the Week 1 check and I cannot change it later.
-
----
 
 ## 2. UX Project Proposal
 
