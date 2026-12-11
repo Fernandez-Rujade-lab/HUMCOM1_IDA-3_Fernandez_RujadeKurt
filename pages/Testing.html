@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Nihontree</title>
+
+    <!-- HANDWRITING FONT -->
+    <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+
+    <style>
+
+        /* REMOVE DEFAULT SPACING */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        /* WHOLE WEBSITE */
+        body {
+            font-family: 'Patrick Hand', cursive;
+            background-color: #f39ab5;
+            background-image:
+                linear-gradient(rgba(243, 154, 181, 0.82), rgba(243, 154, 181, 0.82)),
+                url("Nihontree.png");
+            background-repeat: no-repeat;
+            background-position: calc(50% - 60px) calc(50% + 50px);
+            background-size: 760px auto;
+            background-attachment: fixed;
+        }
+
+
+        /* HEADER */
+        header {
+            background-color: white;
+            height: 108px;
+            border: 2px solid #913cff;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 25px;
+        }
+
+
+        /* WEBSITE LOGO */
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+
+            color: #f27b9e;
+            font-size: 42px;
+        }
+
+        .logo img {
+            width: 75px;
+            height: 75px;
+            object-fit: contain;
+        }
+
+
+        /* HEADER LINKS */
+        .header-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .header-links a {
+            text-decoration: none;
+            color: black;
+            font-size: 20px;
+        }
+
+        .breadcrumbs {
+            grid-column: 1 / -1;
+            margin: 20px 40px 0;
+            font-family: Arial, sans-serif;
+            font-size: 15px;
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            grid-column: 1 / -1;
+            justify-self: start;
+            width: 180px;
+            height: 42px;
+            box-sizing: border-box;
+            margin: 20px 40px 0;
+            padding: 8px 14px;
+            border: 2px solid #555;
+            border-radius: 10px;
+            background: white;
+            color: #4f2b43;
+            font-family: Arial, sans-serif;
+            font-size: 16px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .back-button:hover {
+            background: #fff2f6;
+        }
+
+        .breadcrumbs ol {
+            display: flex;
+            gap: 10px;
+            list-style: none;
+        }
+
+        .breadcrumbs li + li::before {
+            content: "›";
+            margin-right: 10px;
+            color: #713556;
+        }
+
+        .breadcrumbs a,
+        .breadcrumbs [aria-current="page"] {
+            color: #4f2b43;
+        }
+
+
+        /* HAMBURGER MENU */
+        .menu {
+            font-family: Arial, sans-serif;
+            font-size: 45px;
+            color: black;
+            text-decoration: none;
+            margin-left: 10px;
+        }
+
+
+        /* MAIN CONTENT LAYOUT */
+        .container {
+            display: grid;
+
+            grid-template-columns: 1.7fr 0.8fr 0.8fr;
+
+            min-height: calc(100vh - 108px);
+        }
+
+
+        /* INTRODUCTION */
+        .introduction {
+            padding: 30px 40px;
+        }
+
+        .introduction h1 {
+            font-size: 32px;
+            text-decoration: underline;
+            margin-bottom: 8px;
+        }
+
+        .introduction p {
+            font-size: 24px;
+            line-height: 1.35;
+        }
+
+        .introduction a {
+            color: blue;
+        }
+
+
+        /* IMPORTANT TEXT */
+        .important {
+            color: #c7476b;
+            font-size: 30px;
+            margin-top: 2px;
+        }
+
+        .important-text {
+            font-size: 19px !important;
+        }
+
+
+        /* MIDDLE SECTION */
+        .middle {
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .middle h2 {
+            font-size: 23px;
+            font-weight: normal;
+            margin-bottom: 10px;
+        }
+
+
+        /* LESSON BUTTONS */
+        .lesson-button {
+            display: block;
+            width: 85%;
+
+            margin: 10px auto;
+            padding: 7px;
+
+            background-color: #dddddd;
+            border: 2px solid #555;
+            border-radius: 12px;
+
+            font-family: Arial, sans-serif;
+            font-size: 16px;
+            font-weight: bold;
+
+            text-decoration: none;
+            color: black;
+        }
+
+        .lesson-button:hover {
+            background-color: white;
+        }
+
+
+        /* SENTENCE STRUCTURE */
+        .sentence-title {
+            margin-top: 50px;
+        }
+
+
+        /* RIGHT SIDEBAR */
+        .sidebar {
+            background-color: #bd6687;
+            border-left: 1px solid #555;
+        }
+
+        .sidebar h2 {
+            background-color: #dddddd;
+
+            text-align: center;
+            font-family: Arial, sans-serif;
+            font-size: 20px;
+
+            padding: 8px;
+
+            border-bottom: 1px solid #555;
+        }
+
+
+        /* TOPIC LINKS */
+        .topic {
+            display: block;
+            width: 100%;
+
+            padding: 7px;
+
+            background-color: #bd6687;
+            border-bottom: 1px solid #555;
+
+            font-family: Arial, sans-serif;
+            font-size: 21px;
+            font-weight: bold;
+
+            text-decoration: none;
+            text-align: center;
+            color: black;
+        }
+
+        .topic:hover {
+            background-color: #d58aa5;
+        }
+
+
+        /* MOBILE VERSION */
+        @media (max-width: 750px) {
+
+            body {
+                background-position: calc(50% - 20px) calc(50% + 30px);
+                background-size: 95vw auto;
+                background-attachment: scroll;
+            }
+
+            header {
+                height: 85px;
+                padding: 0 15px;
+            }
+
+            .logo {
+                font-size: 28px;
+            }
+
+            .logo img {
+                width: 50px;
+                height: 50px;
+            }
+
+            .header-links {
+                gap: 10px;
+            }
+
+            .header-links a {
+                font-size: 15px;
+            }
+
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            .introduction {
+                padding: 25px;
+            }
+
+            .middle {
+                padding: 20px;
+            }
+
+            .breadcrumbs {
+                margin: 20px 25px 0;
+            }
+
+            .back-button {
+                margin: 20px 25px 0;
+            }
+
+            .sidebar {
+                border-left: none;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- HEADER -->
+    <header>
+
+        <div class="logo">
+
+            Nihontree
+
+            <img src="tree.png" alt="Nihontree logo">
+
+        </div>
+
+
+        <nav class="header-links">
+            <a href="Front Page.html">Home</a>
+
+            <a href="about.html">About us</a>
+
+            <a href="help.html">Help</a>
+
+            <a href="#lessons" class="menu">☰</a>
+
+        </nav>
+
+    </header>
+
+
+
+    <!-- MAIN WEBSITE -->
+    <div class="container">
+
+        <a class="back-button" href="Front Page.html">
+            <span aria-hidden="true">←</span> Previous page
+        </a>
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <ol>
+                <li><a href="Front Page.html">Home</a></li>
+                <li aria-current="page">Testing</li>
+            </ol>
+        </nav>
+
+        <!-- LEFT SIDE: INTRODUCTION -->
+        <section class="introduction">
+
+            <h1>INTRODUCTION</h1>
+
+            <p>
+                If you want to learn basic Nihongo
+                (Japanese Language) online you've come
+                to the right place! Our lessons can get
+                you well on your way to learning how to
+                speak, read, and write Nihongo.
+
+                On this site you will find such things
+                as the Japanese alphabet (including
+                <a href="hiragana.html">Hiragana</a> and
+                <a href="katakana.html">Katakana</a>),
+                basic grammar structure, sentence
+                structure, and common words and phrases.
+            </p>
+
+
+            <div class="important">
+                IMPORTANT:
+            </div>
+
+            <p class="important-text">
+
+                While learning how to speak Japanese,
+                do not rely too heavily on Romanized
+                Japanese or romaji (Japanese written
+                in English letters). It is not used
+                in Japan nor is it widely known in
+                Japan. It is very important to learn
+                Kana (the Japanese alphabets -
+                Hiragana and Katakana) to avoid many
+                issues that can come from using
+                romaji as a crutch.
+
+            </p>
+
+        </section>
+
+
+
+        <!-- MIDDLE: CHARACTER CHART -->
+        <section class="middle">
+
+            <h2>
+                Japanese Character Chart
+                <br>
+                (Kana/かな)
+            </h2>
+
+
+            <a href="hiragana.html" class="lesson-button">
+                HIRAGANA(ひらがな)
+            </a>
+
+            <a href="katakana.html" class="lesson-button">
+                KATAKANA(カタカナ)
+            </a>
+
+            <a href="romaji.html" class="lesson-button">
+                ROMAJI
+            </a>
+
+
+            <h2 class="sentence-title">
+                Sentence structure
+            </h2>
+
+
+            <a href="particles.html" class="lesson-button">
+                Particles
+            </a>
+
+            <a href="grammar.html" class="lesson-button">
+                Grammar
+            </a>
+
+        </section>
+
+
+
+        <!-- RIGHT SIDE: LESSONS SIDEBAR -->
+        <aside class="sidebar" id="lessons">
+
+            <h2>LESSONS</h2>
+
+            <a href="topic1.html" class="topic">TOPIC 1</a>
+
+            <a href="topic2.html" class="topic">TOPIC 2</a>
+
+            <a href="topic3.html" class="topic">TOPIC 3</a>
+
+            <a href="topic4.html" class="topic">TOPIC 4</a>
+
+            <a href="topic5.html" class="topic">TOPIC 5</a>
+
+            <a href="topic6.html" class="topic">TOPIC 6</a>
+
+            <a href="topic7.html" class="topic">TOPIC 7</a>
+
+            <a href="topic8.html" class="topic">TOPIC 8</a>
+
+            <a href="topic9.html" class="topic">TOPIC 9</a>
+
+            <a href="topic10.html" class="topic">TOPIC 10</a>
+
+        </aside>
+
+
+    </div>
+
+
+</body>
+
+</html>
